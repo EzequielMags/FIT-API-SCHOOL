@@ -1,0 +1,5 @@
+testeAPI:
+  url: http://127.0.0.1:3000/professores/?Content-Type=application/json
+  method: GET
+  headers:
+    Content-Type: application/json

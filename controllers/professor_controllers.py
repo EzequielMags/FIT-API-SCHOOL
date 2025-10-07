@@ -30,15 +30,7 @@ class ProfessorController:
     })
     def listar_professores():
         professores = Professor.query.all()
-        return jsonify([
-            {
-                'id': p.id,
-                'nome': p.nome,
-                'idade': p.idade,
-                'materia': p.materia,
-                'observacoes': p.observacoes
-            } for p in professores
-        ]), 200
+        return jsonify([p.to_dict() for p in professores]), 200
 
     @staticmethod
     @swag_from({
@@ -96,13 +88,7 @@ class ProfessorController:
         db.session.add(professor)
         db.session.commit()
 
-        return jsonify({
-            'id': professor.id,
-            'nome': professor.nome,
-            'idade': professor.idade,
-            'materia': professor.materia,
-            'observacoes': professor.observacoes
-        }), 201
+        return jsonify(professor.to_dict()), 201
 
     @staticmethod
     @swag_from({
